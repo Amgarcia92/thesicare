@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Calculadora del SOFA clásico y cambio respecto al SOFA basal.">
+  <title>SOFA clásico | Thesicare</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="sofa.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Thesicare, inicio">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>thesicare<span class="brand-dot">.</span></span>
+      </a>
+      <span class="header-label">Software section</span>
+    </div>
+  </header>
+  <main class="container">
+    <div class="intro">
+      <a class="back-link" href="escalas.html">← Volver a escalas clínicas</a>
+      <div class="eyebrow"><span aria-hidden="true"></span> CALCULADORA CLÍNICA · ADULTOS</div>
+      <h1>SOFA <span>clásico.</span></h1>
+      <p>Evalúa la disfunción orgánica y el cambio respecto al estado basal.</p>
+    </div>
+    <div class="layout">
+      <section class="card calculator" aria-labelledby="form-title">
+        <div class="card-heading">
+          <div class="step-number">01</div>
+          <div><h2 id="form-title">Datos para el cálculo</h2><p>Completa todos los campos indicados.</p></div>
+        </div>
+        <form id="sofa-form" novalidate>
+          <fieldset class="sofa-group">
+            <legend>Respiratorio</legend>
+            <div class="fields">
+              <div class="field"><label for="pao2">PaO₂ <span>· mmHg</span></label><input id="pao2" inputmode="decimal" type="text" required></div>
+              <div class="field"><label for="fio2">FiO₂ <span>· porcentaje</span></label><input id="fio2" inputmode="decimal" type="text" placeholder="Ej. 21 o 40" required><p class="field-help">Ingresa el porcentaje, no la fracción.</p></div>
+              <div class="field creatinine-field"><label for="support">Soporte respiratorio</label><select id="support" required><option value="">Selecciona una opción</option><option value="yes">Sí</option><option value="no">No</option></select><p class="field-help">Las puntuaciones respiratorias 3 y 4 requieren soporte respiratorio.</p></div>
+            </div>
+          </fieldset>
+          <fieldset class="sofa-group">
+            <legend>Coagulación y función hepática</legend>
+            <div class="fields">
+              <div class="field"><label for="platelets">Plaquetas <span>· ×10³/µL o ×10⁹/L</span></label><input id="platelets" inputmode="decimal" type="text" required></div>
+              <div class="field"><label for="bilirubin">Bilirrubina total</label><input id="bilirubin" inputmode="decimal" type="text" required></div>
+              <div class="field"><label for="bilirubin-unit">Unidad de bilirrubina</label><select id="bilirubin-unit" required><option value="">Selecciona una unidad</option><option value="mg">mg/dL</option><option value="umol">µmol/L</option></select></div>
+            </div>
+          </fieldset>
+          <fieldset class="sofa-group">
+            <legend>Cardiovascular</legend>
+            <p class="field-help">Ingresa 0 si no se administró el medicamento. Dosis en µg/kg/min durante al menos 1 hora.</p>
+            <div class="fields">
+              <div class="field"><label for="map">PAM <span>· mmHg</span></label><input id="map" inputmode="decimal" type="text" required></div>
+              <div class="field"><label for="dopamine">Dopamina</label><input id="dopamine" inputmode="decimal" type="text" required></div>
+              <div class="field"><label for="dobutamine">Dobutamina</label><input id="dobutamine" inputmode="decimal" type="text" required></div>
+              <div class="field"><label for="epinephrine">Adrenalina</label><input id="epinephrine" inputmode="decimal" type="text" required></div>
+              <div class="field"><label for="norepinephrine">Noradrenalina</label><input id="norepinephrine" inputmode="decimal" type="text" required></div>
+            </div>
+          </fieldset>
+          <fieldset class="sofa-group">
+            <legend>Sistema nervioso central</legend>
+            <div class="fields">
+              <div class="field"><label for="gcs">Glasgow <span>· 3 a 15</span></label><input id="gcs" inputmode="numeric" type="number" min="3" max="15" step="1" required></div>
+            </div>
+            <p class="field-help">Interpreta el valor considerando posibles efectos de sedación u otras causas.</p>
+          </fieldset>
+          <fieldset class="sofa-group">
+            <legend>Función renal</legend>
+            <p class="field-help">Ingresa creatinina, diuresis de 24 horas o ambas. Si usas ambas, se toma la puntuación más alta.</p>
+            <div class="fields">
+              <div class="field"><label for="creatinine">Creatinina</label><input id="creatinine" inputmode="decimal" type="text"></div>
+              <div class="field"><label for="creatinine-unit">Unidad de creatinina</label><select id="creatinine-unit"><option value="">Selecciona una unidad</option><option value="mg">mg/dL</option><option value="umol">µmol/L</option></select></div>
+              <div class="field"><label for="urine">Diuresis total <span>· mL/24 h</span></label><input id="urine" inputmode="decimal" type="text"></div>
+            </div>
+          </fieldset>
+          <fieldset class="sofa-group">
+            <legend>SOFA basal</legend>
+            <div class="fields">
+              <div class="field creatinine-field"><label for="baseline-mode">Estado basal</label><select id="baseline-mode" required><option value="">Selecciona una opción</option><option value="known">Ingresar SOFA basal conocido</option><option value="zero">Asumir 0: sin disfunción orgánica previa conocida</option></select></div>
+              <div class="field" id="baseline-field" hidden><label for="baseline">SOFA basal <span>· 0 a 24</span></label><input id="baseline" inputmode="numeric" type="number" min="0" max="24" step="1"></div>
+            </div>
+          </fieldset>
+          <p id="sofa-error" class="form-error" role="alert" hidden></p>
+          <button type="submit" class="button">Calcular resultado <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="privacy"><span aria-hidden="true">◈</span> Los datos se procesan en este navegador y no se guardan ni se envían.</div>
+      </section>
+      <section class="card result-card" aria-labelledby="result-title" aria-live="polite">
+        <div class="card-heading">
+          <div class="step-number result-step">02</div>
+          <div><h2 id="result-title">Resultado</h2><p>SOFA clásico</p></div>
+        </div>
+        <div id="sofa-empty" class="result-empty">
+          <div class="result-icon" aria-hidden="true">↗</div>
+          <h3>Tu resultado aparecerá aquí</h3>
+          <p>Completa los datos para calcular la puntuación.</p>
+        </div>
+        <div id="sofa-result" class="sofa-result" hidden>
+          <p class="result-label">SOFA ACTUAL</p>
+          <p class="result-number"><span id="sofa-total"></span><span class="sofa-total-unit"> / 24</span></p>
+          <p id="sofa-pf" class="sofa-detail"></p>
+          <ul id="sofa-components" class="sofa-components"></ul>
+          <p id="sofa-delta" class="sofa-delta"></p>
+          <p id="sofa-interpretation" class="result-note"></p>
+          <p id="sofa-renal-warning" class="result-note" hidden></p>
+        </div>
+        <div class="method"><span class="method-dot" aria-hidden="true"></span> SOFA clásico · no es SOFA-2</div>
+      </section>
+    </div>
+    <section class="notice" aria-labelledby="notice-title">
+      <span class="notice-icon" aria-hidden="true">i</span>
+      <div>
+        <h2 id="notice-title">Importante tener en cuenta</h2>
+        <p>Usa los peores valores del período evaluado. El SOFA es una ayuda clínica y no establece por sí solo el diagnóstico de sepsis. Un cambio ≥ 2 debe interpretarse junto con la sospecha o confirmación de infección y el contexto clínico. Los datos no medidos, la sedación y los tratamientos pueden afectar la interpretación.</p>
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4968574/" target="_blank" rel="noopener noreferrer">Consultar Sepsis-3 y la tabla SOFA <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container">THESICARE <span>·</span> Cuidado informado, decisiones conscientes.</div></footer>
+</body>
+</html>

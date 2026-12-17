@@ -31,6 +31,17 @@ h1 span { color: #39866d; }
 .directory-content strong { font-size: 19px; }
 .directory-content > span:last-child { color: #7d9085; font-size: 13px; line-height: 1.5; }
 .directory-arrow { color: #39866d; font-size: 22px; }
+.scale-card { margin-top: 16px; }
+.sofa-group { min-width: 0; margin: 28px 0 0; padding: 0; border: 0; }
+.sofa-group legend { padding: 0; color: #39866d; font-size: 14px; font-weight: 700; }
+.sofa-group .fields { margin-top: 14px; }
+.sofa-group > .field-help { margin-top: 9px; }
+.sofa-result { flex: 1; padding: 32px 0; }
+.sofa-total-unit { font-size: 22px; font-weight: 400; letter-spacing: 0; color: #82928b; }
+.sofa-detail, .sofa-delta { color: #5e7769; font-size: 13px; line-height: 1.5; }
+.sofa-delta { font-weight: 700; }
+.sofa-components { list-style: none; padding: 0; margin: 20px 0; color: #405a4d; font-size: 13px; }
+.sofa-components li { padding: 8px 0; border-bottom: 1px solid #edf2ee; }
 .layout { display: grid; grid-template-columns: 1.2fr 0.9fr; gap: 22px; align-items: stretch; }
 .card { background: #fff; border: 1px solid #e6ede8; border-radius: 14px; box-shadow: 0 8px 26px rgba(37, 75, 58, 0.04); }
 .calculator, .result-card { padding: 29px; }
